@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineVault — Movie Watchlist App</title>
+  <link rel="stylesheet" href="movies.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+      <div class="brand">🎬 <span>CineVault</span></div>
+      <div id="userBar" class="user-bar">
+        <span id="userStatus">Not logged in</span>
+        <button id="logoutBtn" class="btn btn-outline hidden">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Status Notification Banner -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- AUTH SECTION (Visible when logged OUT) -->
+    <section id="authSection" class="card auth-card">
+      <div class="auth-tabs">
+        <button id="showLoginTab" class="tab-btn active">Login</button>
+        <button id="showRegisterTab" class="tab-btn">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <h2>Welcome Back</h2>
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Login</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="auth-form hidden">
+        <h2>Create Account</h2>
+        <div class="form-group">
+          <label for="regUsername">Username</label>
+          <input type="text" id="regUsername" placeholder="At least 3 characters" minlength="3" required />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" placeholder="At least 6 characters" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Create Account</button>
+      </form>
+    </section>
+
+    <!-- ADD MOVIE SECTION (Visible ONLY when logged IN) -->
+    <section id="addMovieSection" class="card hidden">
+      <h2>➕ Add a New Movie</h2>
+      <form id="addMovieForm" class="inline-form">
+        <div class="form-group">
+          <label for="movieTitle">Movie Title</label>
+          <input type="text" id="movieTitle" placeholder="e.g. The Dark Knight" minlength="2" required />
+        </div>
+        <div class="form-group">
+          <label for="movieGenre">Genre</label>
+          <select id="movieGenre" required>
+            <option value="Action">Action</option>
+            <option value="comedy">Comedy</option>
+            <option value="Drama">Drama</option>
+            <option value="Sci-Fi">Sci-Fi</option>
+            <option value="Horror">Horror</option>
+            <option value="Animation">Animation</option>
+            <option value="Documentary">Documentary</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Add to Watchlist</button>
+      </form>
+    </section>
+
+    <!-- MOVIES LIST SECTION (Always visible, actions unlocked when logged in) -->
+    <section class="movies-section">
+      <div class="section-header">
+        <h2>🍿 Movie Watchlist (<span id="movieCount">0</span>)</h2>
+        <span id="authHint" class="hint-badge">Log in above to add, update, or delete movies</span>
+      </div>
+      <div id="moviesGrid" class="movies-grid">
+        <!-- Movie cards rendered dynamically by movies-app.js -->
+      </div>
+    </section>
+  </div>
+
+  <script src="movies-app.js"></script>
+</body>
+</html>
